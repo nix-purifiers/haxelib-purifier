@@ -184,3 +184,26 @@ change standard string behavior and does not supply missing external modules.
 
 This projection currently supports Lua 5.4. It does not generate a LuaRocks
 manifest or claim LuaJIT support.
+
+## JVM library projections
+
+Declare the original `hxjava` dependency in `haxelib.json` and include it in
+the Haxelib lock. Select the Haxe types to compile and the coordinates for
+the resulting artifact.
+
+```nix
+jvmTargets.api = {
+  types = [ "example.Answers" ];
+  groupId = "example";
+  artifactId = "haxe-answers";
+  version = "1.0";
+};
+```
+
+`packages.jvm-api` and `jvm.api` expose the library JAR. The compiler uses the
+locked Haxelib repository. The JAR contains its original class and resource
+bytes with fixed archive timestamps. Use `projections.api.maven` or
+`projections.api.ivy` for the immutable repository and dependency catalog.
+Types retain their native Haxe JVM names and signatures. This target covers
+classes compiled together by Haxe and its bundled JVM runtime. External
+Java JAR dependencies require separate application configuration.

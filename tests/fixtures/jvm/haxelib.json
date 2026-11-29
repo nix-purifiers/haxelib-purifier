@@ -1,0 +1,8 @@
+{
+  "name": "purifierjvm",
+  "version": "1.0.0",
+  "classPath": "src",
+  "dependencies": {
+    "hxjava": "4.2.0"
+  }
+}
