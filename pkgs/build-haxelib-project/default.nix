@@ -22,6 +22,7 @@
   javascriptTargets ? { },
   pythonTargets ? { },
   luaTargets ? { },
+  jvmTargets ? { },
   doCheck ? true,
   buildCommand ? "haxe build.hxml",
   checkCommand ? "",
@@ -371,7 +372,13 @@ let
           }
         ) luaTargets;
       };
-  projections = lib.mapAttrs (_: artifact: artifact.projections) (javascript // python // lua);
+  jvm = import ./jvm-products.nix {
+    inherit lib runCommand python3 purifier lock coordinate relative;
+    producer = rawProject;
+    targets = jvmTargets;
+    reservedNames = builtins.attrNames (javascriptTargets // pythonTargets // luaTargets);
+  };
+  projections = lib.mapAttrs (_: artifact: artifact.projections) (javascript // python // lua // jvm);
   project = rawProject // {
     inherit projections;
   };
@@ -414,11 +421,13 @@ assert lib.assertMsg (
   }
   // lib.mapAttrs' (name: artifact: lib.nameValuePair "javascript-${name}" artifact) javascript
   // lib.mapAttrs' (name: artifact: lib.nameValuePair "python-${name}" artifact) python
-  // lib.mapAttrs' (name: artifact: lib.nameValuePair "lua-${name}" artifact) lua;
+  // lib.mapAttrs' (name: artifact: lib.nameValuePair "lua-${name}" artifact) lua
+  // lib.mapAttrs' (name: artifact: lib.nameValuePair "jvm-${name}" artifact) jvm;
   inherit
     javascript
     python
     lua
+    jvm
     projections
     ;
   tests = project;

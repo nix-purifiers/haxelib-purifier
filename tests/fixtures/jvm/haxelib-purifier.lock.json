@@ -1,0 +1,47 @@
+{
+  "currents": {
+    "hxjava": "4.2.0"
+  },
+  "entries": [
+    {
+      "hash": "sha256-xSmFCZQMkUyeronQkUG95cZuw/Ip/F78y6wVI/K+xTs=",
+      "mirrors": [],
+      "path": "archives/hxjava-4,2,0.zip",
+      "url": "https://lib.haxe.org:443/files/3.0/hxjava-4,2,0.zip"
+    }
+  ],
+  "extraInputs": [],
+  "inputs": {
+    "haxelib.json": {
+      "content": "{\n  \"name\": \"purifierjvm\",\n  \"version\": \"1.0.0\",\n  \"classPath\": \"src\",\n  \"dependencies\": {\n    \"hxjava\": \"4.2.0\"\n  }\n}\n",
+      "sha256": "c352a15787a6f35bf7266009219b9e2683fc0c35425753b1cc65fda3b0742703"
+    }
+  },
+  "nodes": [
+    {
+      "classPath": "",
+      "entry": "archives/hxjava-4,2,0.zip",
+      "folder": "hxjava",
+      "name": "hxjava",
+      "version": "4.2.0",
+      "versionDir": "4,2,0"
+    }
+  ],
+  "project": {
+    "classPath": "src",
+    "name": "purifierjvm",
+    "package": true,
+    "version": "1.0.0"
+  },
+  "purifier": "haxelib",
+  "requested": [
+    "haxelib.json"
+  ],
+  "toolVersions": {
+    "haxe": "4.3.7",
+    "haxelib": "4.1.1",
+    "neko": "2.4.1",
+    "sdk": "eacccdf299d36d68175983d3e13fdb5162b90bb00a7c34193a139586502deb2c"
+  },
+  "version": 1
+}
